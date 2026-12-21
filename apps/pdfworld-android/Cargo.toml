@@ -1,0 +1,33 @@
+[package]
+name = "pdfworld-android"
+description = "PdfWorld: PdfCraft on Android (eframe + wgpu on GameActivity, reusing the PdfCraft engine and egui UI)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# The workspace forbids `unsafe`; the Android entry point needs `#[unsafe(no_mangle)]` (inside
+# android-activity) and the JNI shim wraps two raw pointers, so this crate does not inherit the
+# workspace lints: `deny`, with `#[allow(unsafe_code)]` on the FFI module only (each block carries
+# `// SAFETY:`).
+[lints.rust]
+unsafe_code = "deny"
+
+[lib]
+name = "main"
+crate-type = ["cdylib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+pdfcraft-ui-egui = { workspace = true }
+pdfcraft-engine = { workspace = true }
+craft = { workspace = true, features = ["platform", "ui", "window"] }
+egui = { workspace = true, features = ["default_fonts"] }
+serde_json = { workspace = true }
+log = { workspace = true }
+jni = "0.22"
+ndk-context = "0.1"
+# accesskit + native-activity is a hard eframe compile error, and NativeActivity has no IME, so the
+# window runs on GameActivity (androidx.games:games-activity, see android/app/build.gradle).
+eframe = { workspace = true, default-features = false, features = ["default_fonts", "wgpu", "android-game-activity"] }
+winit = { version = "0.30", default-features = false }
+android_logger = "0.15"

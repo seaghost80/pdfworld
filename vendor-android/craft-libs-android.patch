@@ -1,0 +1,79 @@
+--- a/crates/platform/src/clipboard/offer/mod.rs
++++ b/crates/platform/src/clipboard/offer/mod.rs
+@@ -11,14 +11,19 @@
+ mod macos;
+ #[cfg(test)]
+ mod tests;
+-#[cfg(all(unix, not(target_os = "macos")))]
++#[cfg(all(unix, not(any(target_os = "macos", target_os = "android"))))]
+ mod unix;
+ #[cfg(windows)]
+ mod windows;
++// PdfWorld: Android has no system clipboard backend yet (arboard is stubbed there).
++#[cfg(target_os = "android")]
++mod android;
++#[cfg(target_os = "android")]
++use self::android as platform;
+ 
+ #[cfg(target_os = "macos")]
+ use self::macos as platform;
+-#[cfg(all(unix, not(target_os = "macos")))]
++#[cfg(all(unix, not(any(target_os = "macos", target_os = "android"))))]
+ use self::unix as platform;
+ #[cfg(windows)]
+ use self::windows as platform;
+@@ -186,9 +191,9 @@
+ /// Whether the offer holds one of `mimes`.
+ pub(super) fn has(offer: &mut Offer, mimes: &[&str]) -> bool {
+     let offered = formats(offer);
+-    #[cfg(all(unix, not(target_os = "macos")))]
++    #[cfg(all(unix, not(any(target_os = "macos", target_os = "android"))))]
+     let holds = unix::offered_has;
+-    #[cfg(any(windows, target_os = "macos"))]
++    #[cfg(any(windows, target_os = "macos", target_os = "android"))]
+     let holds = named_has;
+     mimes.iter().any(|&mime| holds(&offered, mime))
+ }
+@@ -200,7 +205,7 @@
+ 
+ /// Whether `offered`, as Windows and macOS `formats` name the standard formats (by the MIME
+ /// type each is read as), holds `mime`. Any bitmap is listed as `image/png`.
+-#[cfg(any(windows, target_os = "macos"))]
++#[cfg(any(windows, target_os = "macos", target_os = "android"))]
+ fn named_has(offered: &[String], mime: &str) -> bool {
+     use super::types::BITMAP;
+     let mime = match mime {
+--- /dev/null
++++ b/crates/platform/src/clipboard/offer/android.rs
+@@ -0,0 +1,31 @@
++//! PdfWorld: the offer on Android — no system clipboard backend yet; arboard's Android stub
++//! answers "not supported", so a copy stays inside the app.
++
++use super::{Plan, arboard_write};
++use crate::clipboard::types::ClipboardError;
++
++pub(super) struct State;
++
++impl State {
++    pub(super) fn new() -> Self {
++        Self
++    }
++
++    pub(super) fn forget(&mut self) {}
++}
++
++pub(super) fn write(handle: &mut arboard::Clipboard, _state: &mut State, plan: &Plan<'_>, _owner: &[u8]) -> Result<usize, ClipboardError> {
++    arboard_write(handle, plan).map(|(index, _)| index)
++}
++
++pub(super) fn rtf(_state: &mut State, _limit: u64) -> Result<Option<Vec<u8>>, ClipboardError> {
++    Ok(None)
++}
++
++pub(super) fn formats(_state: &mut State) -> Vec<String> {
++    Vec::new()
++}
++
++pub(super) fn owns(_state: &mut State, _owner: &[u8]) -> Option<bool> {
++    None
++}

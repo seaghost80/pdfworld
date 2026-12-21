@@ -1,0 +1,21 @@
+*~
+plan/
+/target
+/dist
+/corpus
+/log
+.DS_Store
+/fuzz-out
+/assets/models
+# A craft-fonts checkout used as the optional CRAFT_FONTS_DIR build input (CI and releases put it here).
+/craft-fonts
+.claude/
+
+# PdfWorld: salinan craft-libs dibuat ulang oleh vendor-android/siapkan.sh
+/vendor-android/craft-libs/
+/apps/pdfworld-android/jniLibs/
+/apps/pdfworld-android/rilis/
+/apps/pdfworld-android/android/.gradle/
+/apps/pdfworld-android/android/app/build/
+/apps/pdfworld-android/android/build/
+/apps/pdfworld-android/android/local.properties
