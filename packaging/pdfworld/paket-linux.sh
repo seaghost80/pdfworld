@@ -1,11 +1,20 @@
 #!/usr/bin/env bash
-# PdfWorld desktop untuk Linux: .tar.gz (portabel + pasang.sh) dan .deb, dari biner rilis yang SUDAH dibangun:
-#   cargo build --release -p pdfcraft   (lalu)   bash packaging/pdfworld/paket-linux.sh
+# PdfWorld desktop untuk Linux: .tar.gz (portabel + pasang.sh) dan .deb.
+#   bash packaging/pdfworld/paket-linux.sh           (bangun + paket)
+#   bash packaging/pdfworld/paket-linux.sh --paket   (paket saja)
+# Dibangun dengan cargo-zigbuild untuk glibc 2.35 (Ubuntu 22.04 / Debian 12 ke atas): biner `cargo build` biasa
+# di minipc menuntut glibc minipc sendiri (2.43) dan tak jalan di Ubuntu 22.04/24.04.
+# Butuh: ~/tools/zig-x86_64-linux-*/ dan ~/tools/cargo-zigbuild-*/cargo-zigbuild.
 # Hasil: rilis-desktop/PdfWorld-<versi>-linux-x86_64.{tar.gz,deb}
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 VERSI=$(tr -d '[:space:]' < apps/pdfworld-android/versi-nama.txt)
-BIN=target/release/pdfcraft
+GLIBC=2.35
+if [ "${1:-}" != "--paket" ]; then
+  export PATH="$(ls -d "$HOME"/tools/zig-x86_64-linux-* | tail -1):$(ls -d "$HOME"/tools/cargo-zigbuild-* | tail -1):$PATH"
+  nice -n 10 cargo zigbuild --release -p pdfcraft --target x86_64-unknown-linux-gnu.$GLIBC
+fi
+BIN=target/x86_64-unknown-linux-gnu/release/pdfcraft
 OUT=rilis-desktop
 IKON=assets/pdfworld/app-icon
 ID=com.seaghostcreative.pdfworld
@@ -34,7 +43,6 @@ if [ "${1:-}" = "--hapus" ]; then
   rm -f "$P"/share/icons/hicolor/*/apps/$ID.png; rm -rf "$P/share/doc/pdfworld"; echo "PdfWorld dihapus."; exit 0; fi
 mkdir -p "$P"; cp -r "$D/bin" "$D/share" "$P/"
 command -v update-desktop-database >/dev/null && update-desktop-database "$P/share/applications" 2>/dev/null || true
-command -v update-mime-database >/dev/null && update-mime-database "$P/share/mime" 2>/dev/null || true
 command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q -t "$P/share/icons/hicolor" 2>/dev/null || true
 echo "PdfWorld terpasang: cari 'PdfWorld' di menu, atau jalankan $P/bin/pdfworld"
 SH
@@ -53,14 +61,14 @@ Priority: optional
 Architecture: amd64
 Maintainer: Seaghost Creative <halo@seaghostcreative.com>
 Installed-Size: $UKURAN
-Depends: libc6 (>= $(ldd --version | sed -n '1s/.* //p')), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1
+Depends: libc6 (>= $GLIBC), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libvulkan1 | libegl1
 Recommends: libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, cups-client
 Homepage: https://aplikasi.seaghostcreative.com/pdfworld/
 Description: PDF app by Seaghost Creative, based on PdfCraft
  Read, comment, fill and sign forms, organize, combine, compress and protect PDFs.
  Based on PdfCraft by the ArtCraft team (not affiliated). MIT OR Apache-2.0.
 CTL
-printf '#!/bin/sh\nset -e\ncommand -v update-desktop-database >/dev/null && update-desktop-database -q /usr/share/applications || true\ncommand -v update-mime-database >/dev/null && update-mime-database /usr/share/mime || true\n' > "$D/DEBIAN/postinst"
+printf '#!/bin/sh\nset -e\ncommand -v update-desktop-database >/dev/null && update-desktop-database -q /usr/share/applications || true\n' > "$D/DEBIAN/postinst"
 chmod 755 "$D/DEBIAN/postinst"
 dpkg-deb --root-owner-group -Zxz --build "$D" "$OUT/PdfWorld-$VERSI-linux-x86_64.deb" >/dev/null
 (cd "$OUT" && ls -la PdfWorld-$VERSI-linux-* && sha256sum PdfWorld-$VERSI-linux-*)
