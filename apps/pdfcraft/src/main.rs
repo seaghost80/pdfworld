@@ -61,15 +61,16 @@ mod window_placement;
 mod windows_manifest;
 
 /// Freedesktop app id: the `.desktop` file name and the hicolor icon name.
-const APP_ID: &str = "ai.storyteller.pdfcraft";
+/// PdfWorld (Seaghost Creative) has its own id, so it never shares a menu entry or icon with PdfCraft.
+const APP_ID: &str = "com.seaghostcreative.pdfworld";
 const NIGHTLY_APP_ID: &str = "ai.storyteller.pdfcraft.nightly";
 
 /// The app icon (assets/app-icon/README.md). macOS gets the version on Apple's icon grid, with a
 /// transparent margin; Windows and Linux get the full-bleed tile.
 #[cfg(target_os = "macos")]
-const APP_ICON_PNG: &[u8] = include_bytes!("../../../assets/app-icon/pdfcraft-1024.png");
+const APP_ICON_PNG: &[u8] = include_bytes!("../../../assets/pdfworld/app-icon/pdfworld-1024.png");
 #[cfg(not(target_os = "macos"))]
-const APP_ICON_PNG: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.pdfcraft.png");
+const APP_ICON_PNG: &[u8] = include_bytes!("../../../assets/pdfworld/app-icon/pdfworld-256.png");
 
 #[cfg(target_os = "macos")]
 const NIGHTLY_APP_ICON_PNG: &[u8] = include_bytes!("../../../assets/app-icon/pdfcraft-nightly-1024.png");
@@ -85,7 +86,7 @@ fn app_id() -> &'static str {
 }
 
 fn app_title() -> &'static str {
-    if is_nightly() { "PdfCraft Nightly" } else { "PdfCraft" }
+    if is_nightly() { "PdfWorld Nightly" } else { "PdfWorld" }
 }
 
 fn app_icon_png() -> &'static [u8] {

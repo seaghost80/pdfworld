@@ -12,18 +12,21 @@ const LOGO: &[u8] = include_bytes!("../../../../assets/pdfworld/pdfworld-mark.sv
 /// Dark-theme logo: the PdfWorld mark.
 const LOGO_WHITE: &[u8] = include_bytes!("../../../../assets/pdfworld/pdfworld-mark.svg");
 
+/// PdfWorld's version name, shared by the phone and desktop builds.
+pub(crate) const PDFWORLD_VERSION: &str = include_str!("../../../../apps/pdfworld-android/versi-nama.txt").trim_ascii();
+
 /// What the About tab shows: PdfCraft's name, blurb and version, the ArtCraft brand, and the community links.
 fn info() -> AboutInfo {
     let info = AboutInfo::new(
-        "PdfCraft",
-        tl!("A clean-room, open-source PDF application written in Rust. MIT OR Apache-2.0."),
-        pdfcraft_engine::build_info::version(),
+        "PdfWorld",
+        tl!("PdfWorld by Seaghost Creative: an open-source PDF application based on PdfCraft by the ArtCraft team (not affiliated). MIT OR Apache-2.0."),
+        format!("{} (PdfCraft {})", PDFWORLD_VERSION, pdfcraft_engine::build_info::version()),
     )
     .mark(AboutImage::svg("PdfWorld", MARK))
     .part_of(AboutImage::svg("PdfWorld", LOGO).dark(LOGO_WHITE))
     .built_with("Rendering: hayro (bootstrap) · UI: egui · Icons: Lucide (ISC) · Fonts: Inter, JetBrains Mono, Dancing Script (OFL)");
-    info.links(pdfcraft_engine::links::LINKS.iter().enumerate().map(|(i, l)| {
-        let label = if i == 0 { tl!("Join our Discord") } else { tl!(l.label) };
+    info.links(pdfcraft_engine::links::LINKS.iter().map(|l| {
+        let label = tl!(l.label);
         AboutLink::new(label.to_string(), l.url).icon(IconId::new(l.icon))
     }))
 }

@@ -12,22 +12,21 @@ use craft::update::updater::{Action, Status};
 
 use crate::PdfCraftApp;
 
-/// Where every PdfCraft release is listed.
-pub const RELEASES_PAGE: &str = "https://github.com/storytold/pdfcraft/releases";
+/// Where PdfWorld is downloaded. PdfWorld does not use PdfCraft's self-updater (it would fetch
+/// PdfCraft's releases); Help ▸ Check for updates opens this page instead.
+pub const RELEASES_PAGE: &str = "https://aplikasi.seaghostcreative.com/pdfworld/";
 
 impl PdfCraftApp {
     /// Whether the app asks for a newer release on its first frame (off until the desktop app turns it on).
     #[cfg(not(target_arch = "wasm32"))]
-    pub fn set_startup_update_check(&mut self, on: bool) {
-        self.startup_check = on;
+    pub fn set_startup_update_check(&mut self, _on: bool) {
+        // PdfWorld: never ask PdfCraft's release feed at start.
+        self.startup_check = false;
     }
 
     /// Help ▸ Check for updates: ask for the latest release. The result dialog opens while the
     /// updater's status is not idle ([`Self::update_logic`]).
     pub fn check_for_updates(&mut self) {
-        #[cfg(not(target_arch = "wasm32"))]
-        self.updater.check_now();
-        #[cfg(target_arch = "wasm32")]
         self.open_url(RELEASES_PAGE);
     }
 

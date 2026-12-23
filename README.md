@@ -4,7 +4,7 @@
 
 # PdfWorld
 
-**A free PDF viewer and editor that runs entirely on your Android phone.**
+**A free PDF viewer and editor for Android phones, Windows and Linux.**
 
 **English** · [Bahasa Indonesia](README.id.md)
 
@@ -32,11 +32,11 @@
 - No account, no subscription; files are never uploaded anywhere
 - English and Indonesian interface
 
-Requires Android 12 or newer on a 64-bit (arm64) phone.
+Android: Android 12 or newer on a 64-bit (arm64) phone. Windows: Windows 10/11, 64-bit. Linux: 64-bit (x86_64), Ubuntu 22.04 / Debian 12 or newer.
 
 ## Download
 
-The signed APK is on [aplikasi.seaghostcreative.com/pdfworld](https://aplikasi.seaghostcreative.com/pdfworld/).
+The signed APK and the Windows and Linux downloads are on [aplikasi.seaghostcreative.com/pdfworld](https://aplikasi.seaghostcreative.com/pdfworld/) and in [GitHub Releases](https://github.com/seaghost80/pdfworld/releases).
 The app offers new versions itself through an update banner.
 
 ## Code
@@ -48,7 +48,7 @@ The app offers new versions itself through an update banner.
 | `crates/`, `apps/pdfcraft*`, `assets/` | **PdfCraft** by the ArtCraft team, with small changes for the phone (touch, keyboard, Android-only paths behind `cfg(target_os = "android")`) |
 | `docs/PDFCRAFT-README.md` | The original PdfCraft README |
 
-Build instructions for the Android app: [`apps/pdfworld-android/README.md`](apps/pdfworld-android/README.md).
+Build instructions for the Android app: [`apps/pdfworld-android/README.md`](apps/pdfworld-android/README.md). Windows and Linux: [`packaging/pdfworld/README.md`](packaging/pdfworld/README.md) (the desktop PdfWorld is the PdfCraft desktop app with PdfWorld's name, icon and links).
 The release signing key is not in this repository.
 
 ## License

@@ -557,7 +557,23 @@ pub fn key_name(s: &str) -> &str {
 
 /// Translate an English UI string; unknown strings come back unchanged.
 pub fn tr(lang: Lang, s: &str) -> &str {
-    lang.i18n().t(lang.lang, s)
+    pdfworld_name(lang.i18n().t(lang.lang, s))
+}
+
+/// PdfWorld: every translated string that names PdfCraft names PdfWorld instead (ArtCraft's names stay
+/// off a build that is not theirs). Text that credits the original (it names ArtCraft too) is kept.
+/// Each changed string is made once and kept for the life of the process (the UI's strings are few).
+fn pdfworld_name(text: &str) -> &str {
+    use std::collections::HashMap;
+    use std::sync::{Mutex, OnceLock};
+    static NAMED: OnceLock<Mutex<HashMap<String, &'static str>>> = OnceLock::new();
+    if !text.contains("PdfCraft") || text.contains("ArtCraft") {
+        return text;
+    }
+    let Ok(mut named) = NAMED.get_or_init(|| Mutex::new(HashMap::new())).lock() else {
+        return text;
+    };
+    named.entry(text.to_owned()).or_insert_with(|| Box::leak(text.replace("PdfCraft", "PdfWorld").into_boxed_str()))
 }
 
 /// How the layers below say their own sentences in the current language.

@@ -15,6 +15,7 @@ plan/
 /vendor-android/craft-libs/
 /apps/pdfworld-android/jniLibs/
 /apps/pdfworld-android/rilis/
+/rilis-desktop/
 /apps/pdfworld-android/android/.gradle/
 /apps/pdfworld-android/android/app/build/
 /apps/pdfworld-android/android/build/

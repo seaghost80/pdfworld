@@ -123,14 +123,10 @@ fn tool_grid(ui: &mut egui::Ui, name: &str, groups: &[&'static ToolGroup], unpin
     }
 }
 
-/// The desktop text, or on Android (PdfWorld) the phone build's own wording, which names PdfWorld instead of
-/// PdfCraft (ArtCraft's names stay off a build that is not theirs).
-fn phone_text(desktop: &str, id: &str, en: &str) -> String {
-    if cfg!(target_os = "android") {
-        if crate::i18n::current().code() == "id" { id.to_owned() } else { en.to_owned() }
-    } else {
-        desktop.to_owned()
-    }
+/// PdfWorld's own wording (phone and desktop), which names PdfWorld instead of PdfCraft (ArtCraft's names
+/// stay off a build that is not theirs). Indonesian or English; `_upstream` is the text PdfCraft shows.
+fn phone_text(_upstream: &str, id: &str, en: &str) -> String {
+    if crate::i18n::current().code() == "id" { id.to_owned() } else { en.to_owned() }
 }
 
 /// Draw the Home page: the welcome text, community card, tools, recent files and pinned folders.
@@ -170,7 +166,8 @@ pub fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
         .section(StartPlace::BeforeRecent, |ui, _| {
             let _ = Text::new(phone_text(tl!("Welcome to PdfCraft"), "Selamat datang di PdfWorld", "Welcome to PdfWorld")).role(TypeRole::Display).show(ui);
             let _ = Text::new(tl!("An open-source PDF workbench — local, private, and scriptable.").to_string()).show(ui);
-            if community_card && !cfg!(target_os = "android") {
+            // PdfWorld: the ArtCraft community card is not shown (phone or desktop).
+            if community_card && false {
                 Stack::new().label(tl!("Join the ArtCraft community")).fill_width().surface(SurfaceKind::Raised).pad(Pad::Regular).show(
                     ui,
                     |ui, _| {

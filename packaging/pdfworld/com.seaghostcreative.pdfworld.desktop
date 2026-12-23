@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=PdfWorld
+GenericName=PDF Editor
+GenericName[id]=Penyunting PDF
+Comment=Read, comment, sign, organize and combine PDFs
+Comment[id]=Baca, beri komentar, tanda tangani, atur dan gabungkan PDF
+Exec=pdfworld %U
+TryExec=pdfworld
+Icon=com.seaghostcreative.pdfworld
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.seaghostcreative.pdfworld
+Categories=Office;Viewer;
+Keywords=pdf;viewer;editor;annotate;sign;forms;merge;split;
+MimeType=application/pdf;

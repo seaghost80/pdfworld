@@ -4,7 +4,7 @@
 
 # PdfWorld
 
-**Penampil dan penyunting PDF gratis yang berjalan sepenuhnya di HP Android.**
+**Penampil dan penyunting PDF gratis untuk HP Android, Windows, dan Linux.**
 
 [English](README.md) · **Bahasa Indonesia**
 
@@ -32,11 +32,11 @@
 - Tanpa akun, tanpa langganan; berkas tidak pernah diunggah ke mana pun
 - Tampilan bahasa Inggris dan Indonesia
 
-Perlu Android 12 ke atas di HP 64-bit (arm64).
+Android: Android 12 ke atas di HP 64-bit (arm64). Windows: Windows 10/11 64-bit. Linux: 64-bit (x86_64), Ubuntu 22.04 / Debian 12 atau lebih baru.
 
 ## Unduh
 
-APK bertanda tangan ada di [aplikasi.seaghostcreative.com/pdfworld](https://aplikasi.seaghostcreative.com/pdfworld/).
+APK bertanda tangan serta unduhan Windows dan Linux ada di [aplikasi.seaghostcreative.com/pdfworld](https://aplikasi.seaghostcreative.com/pdfworld/) dan di [GitHub Releases](https://github.com/seaghost80/pdfworld/releases).
 Versi baru ditawarkan dari dalam app lewat banner pembaruan.
 
 ## Kode
@@ -48,7 +48,7 @@ Versi baru ditawarkan dari dalam app lewat banner pembaruan.
 | `crates/`, `apps/pdfcraft*`, `assets/` | **PdfCraft** karya tim ArtCraft, dengan sedikit perubahan untuk HP (sentuhan, keyboard, jalur khusus Android di balik `cfg(target_os = "android")`) |
 | `docs/PDFCRAFT-README.md` | README asli PdfCraft |
 
-Cara membangun app Android: [`apps/pdfworld-android/README.md`](apps/pdfworld-android/README.md).
+Cara membangun app Android: [`apps/pdfworld-android/README.md`](apps/pdfworld-android/README.md). Windows dan Linux: [`packaging/pdfworld/README.md`](packaging/pdfworld/README.md) (PdfWorld desktop = app desktop PdfCraft dengan nama, ikon, dan tautan PdfWorld).
 Kunci tanda tangan rilis tidak ada di repositori ini.
 
 ## Lisensi
